@@ -1,0 +1,18 @@
+{
+  "name": "paperproof-chain",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "node": "hardhat node --network paperproof --hostname 127.0.0.1 --port 18545",
+    "node:docker": "hardhat node --network paperproof --hostname 0.0.0.0 --port 18545",
+    "compile": "node scripts/compile.js",
+    "test": "node --test test/registry.test.js",
+    "deploy": "node scripts/deploy.js"
+  },
+  "devDependencies": {
+    "ethers": "6.17.0",
+    "hardhat": "3.25.0",
+    "solc": "0.8.30"
+  }
+}

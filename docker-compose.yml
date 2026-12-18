@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:18-bookworm
+    environment:
+      POSTGRES_DB: paperproof
+      POSTGRES_USER: paperproof
+      POSTGRES_PASSWORD: local-compose-paperproof
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperproof -d paperproof"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  chain:
+    build: ./blockchain
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:18545',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:1,jsonrpc:'2.0',method:'eth_chainId',params:[]})}).then(r=>r.json()).then(r=>{if(r.result!=='0x7a69')process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  deploy:
+    build: ./blockchain
+    command: ["npm", "run", "deploy"]
+    depends_on:
+      chain:
+        condition: service_healthy
+    environment:
+      PAPERPROOF_RPC_URL: http://chain:18545
+      PAPERPROOF_CHAIN_STATE: /paperproof-chain
+    volumes:
+      - chain-state:/paperproof-chain
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      deploy:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql+psycopg://paperproof:local-compose-paperproof@db:5432/paperproof
+      PAPERPROOF_RPC_URL: http://chain:18545
+      PAPERPROOF_CHAIN_STATE: /paperproof-chain
+    ports:
+      - "127.0.0.1:${PAPERPROOF_PORT:-8017}:8017"
+    volumes:
+      - chain-state:/paperproof-chain
+      - ./datasets:/app/datasets
+      - ./experiments:/app/experiments
+      - ./models:/app/models
+      - ./reports:/app/reports
+volumes:
+  pgdata:
+  chain-state:

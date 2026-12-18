@@ -1,0 +1,5 @@
+# Akademik özet
+
+Fiziksel belge doğrulamasında kâğıt liflerinin oluşturduğu rastlantısal doku, sayfaya özgü yerel bir sinyal sunabilir. Yıpranma ve yeniden çekim koşulları, ilk kayda dayalı doğrulamada yanlış ret riskini artırabilir. PaperProof, dört yerel doku bölgesini birleştiren ve güvenilir bölgeleri kontrollü biçimde güncelleyen bir araştırma prototipidir. İlk referans korunur, her güncelleme sürümlenir ve başlangıç noktasına göre kayma ölçülür. Bölgesel eşleşme olasılığı ayrı fiziksel kimlikler üzerinde eğitilen AutoGluon Tabular modellerinden elde edilir. Karar sınırları bağımsız kalibrasyon bölümünden belirlenir. PostgreSQL’deki referanslar saltlı Keccak-256 özetleriyle yerel Ethereum sözleşmesine bağlanır. Önerilen değerlendirme, sabit tek bölge, sabit çok bölge, kontrolsüz uyarlama ve önerilen yöntemi kâğıt bazında eşleştirir. Sentetik DEMO, deney altyapısını ve yazılımın davranışını denetlemek için kullanılmıştır. Fiziksel doğrulama performansı ve araştırma hipotezi gerçek kâğıt çekimleriyle sınanacaktır.
+
+**Anahtar kelimeler** · Fiziksel belge doğrulama, kâğıt lifi dokusu, referans kayması, AutoML, Ethereum.

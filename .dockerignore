@@ -1,0 +1,15 @@
+.venv
+.local
+.env
+.git
+**/node_modules
+**/__pycache__
+**/dist
+**/test-results
+**/playwright-report
+tmp
+datasets
+models
+experiments
+reports
+blockchain/state

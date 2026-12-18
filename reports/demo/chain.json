@@ -1,0 +1,42 @@
+{
+  "mode": "DEMO",
+  "n": 20,
+  "chain_id": 31337,
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "deployment_gas": 590211,
+  "architecture": "arm64",
+  "operations": [
+    {
+      "operation": "register",
+      "without_ms": 3.351417,
+      "with_ms": 15.471187,
+      "delta_ms": 12.094521,
+      "gas_used": 160069.0
+    },
+    {
+      "operation": "verify",
+      "without_ms": 1.286874,
+      "with_ms": 19.640813,
+      "delta_ms": 18.333458,
+      "gas_used": 0.0
+    },
+    {
+      "operation": "update",
+      "without_ms": 3.820271,
+      "with_ms": 52.337646,
+      "delta_ms": 48.519042,
+      "gas_used": 64536.0
+    },
+    {
+      "operation": "revoke",
+      "without_ms": 2.240209,
+      "with_ms": 32.650979,
+      "delta_ms": 30.379895,
+      "gas_used": 28649.0
+    }
+  ],
+  "replay_verified": true,
+  "sheets": 10,
+  "baseline": "DEMO referansları, RFC 8785 + Keccak-256 ve geçici PostgreSQL tabloları",
+  "method": "Isınma sonrası eşleştirilmiş medyanlar, ayrı yerel Hardhat ağı, görüntü işleme hariç"
+}

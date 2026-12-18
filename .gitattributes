@@ -1,0 +1,2 @@
+# DEMO manifestinin baytlarını arşivdeki deneyle aynı tut.
+datasets/synthetic/manifest.csv -text whitespace=cr-at-eol
